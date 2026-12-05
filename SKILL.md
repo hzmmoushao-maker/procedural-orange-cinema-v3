@@ -1,83 +1,107 @@
 ---
 name: procedural-orange-cinema-v3
-description: Direct, design, and render original, script-driven 16:9 (1920x1080 @ 30fps default; 3:4 & 9:16 supported) visual explainer films powered by Art-Code Separation (zero Three.js/Blender geometry modeling) and real virtual cinema camera craft (dramatic shot-size contrast, shallow optical DOF, 180-deg 4-8 subframe directional shutter motion blur, custom 2.5D tabletops, bespoke 3D isometric voxel miniature worlds + HD-2D pixel actors, bespoke 2D anime storytelling, and authentic primary-source visuals). Built on a strict Script-First Anti-Template philosophy (every video invents fresh worlds, architectures, openings, and transitions tailored strictly to its own narration) with 20-30s Act-by-Act loops, pixel coordinate calibration, keyframe inspection, earshot foley mixing (-14 LUFS, zero hiss), audit_render.py technical QA, and mandatory MP4 watch verification.
+description: Direct, design, and render original, script-driven 16:9 (1920x1080 @ 30fps) visual explainer films powered by a unified Remotion + @remotion/three Cinema Architecture. Combines a strongly-typed 12-primitive AE 1:1 2D/2.5D motion library (src/ae-kit: CameraRig25D, StaggerReveal, OdometerCounter, TrimPath, CardFlip3D, StampSlam, EditorialProofPlate, and strictly physical anti-PPT transitions VoxelDissolve/PortalDive/WhipMatch/PaperTear) with a real full-bleed 3D pixel/voxel world engine (src/voxel-kit: procedural 16x16 pixel-art textures, InfiniteVoxelFloor, material-batched VoxelGrid, 3D sculpted VoxelText3D typography, grounded HD-2D PixelActor3D sprites, and continuous 3D camera rigs with optional 2D illustrated foreground acting). Enforces Rule 0 Script-First Originality (every film invents fresh worlds and visual metaphors tailored strictly to its own narration), modular per-world TSX files, mandatory keyframe still inspection, earshot foley mixing (-14 LUFS, zero hiss), audit_render.py technical QA, and MP4 watch verification.
 ---
 
-# procedural-orange-cinema-v3
+# Procedural Orange Cinema V4 (`procedural-orange-cinema-v3`)
 
-A **script-first** visual essay & explainer cinema system. Its purpose is to give every topic a **bespoke, memorable visual world** shot with genuine cinema camera craft—**NEVER a reusable fill-in-the-blank template.**
+Unified **Remotion + `@remotion/three`** cinema explainer skill. Every visual decision flows strictly from the user's narration script & voiceover, built on two strongly-typed, zero-PPT cinema engines:
 
-## Rule 0 — Script-First Originality (Anti-Template Iron Law)
-
-**This Skill is a cinematography & craft toolkit, NOT a fixed beat sequence.**
-
-- **NEVER recycle a fixed storyboard order** across different videos (e.g., never default to *"marker circle → brand → left character → balcony+conveyor voxel room → slashed paper → diagonal tear → code ocean → oblique laser+magnifier → 3D card flip+stamp"*).
-- **Start every video from a blank director's slate**: Read the spoken transcript first, identify the unique human tension, irony, system structure, or turning point in THIS script, and invent **original physical metaphors, room architectures, opening hooks, character actions, and transitions** that could ONLY belong to this story.
-- **Vary every dimension from video to video**:
-  - **Opening Hook**: Open inside a tight 2D character emotional reaction, OR a bustling 3D voxel room, OR a stark darkroom kinetic numeral/object, OR a sunlit tabletop prop—whichever grabs attention in second 0 for THIS script.
-  - **3D Voxel Room Architecture**: Design the room layout strictly from the script's metaphor (e.g., a 6-cubicle office maze, a glass-partitioned front-desk vs. back-workshop, a multi-floor cross-section tower, a trading floor, a courtroom, a shipping warehouse, a city intersection)—never clone one generic balcony/conveyor layout.
-  - **Transitions & Props**: `engine/cinema_world.js` is an **a-la-carte toolbox**. Pick only the 2–4 mechanics that naturally fit THIS script—or build bespoke SVG/CSS mechanics when the story calls for something fresh (sliding glass partitions, collapsing notification stacks, split-screen mirror worlds, screen pull-outs, portal iris zooms).
-  - **Channel IP Actions**: Invent bespoke physical verbs for the recurring White Hair Boy mascot (`assets/ip/hero_keyart.jpg` / `assets/ip/px_ip_ref.png`) that enact THIS script's emotion (sprinting frantic laps, buried under tabs, sipping coffee calmly, pulling down a divider wall, juggling props, peeking around a door)—never reuse the same two stock reactions.
+1. **`starter/src/ae-kit/`** — 1:1 After Effects 2D/2.5D motion library (`CameraRig25D`, `StaggerReveal`, `OdometerCounter`, `TrimPath`, `CardFlip3D`, `StampSlam`, `EditorialProofPlate`, and physical transitions `VoxelDissolve`, `PortalDive`, `WhipMatch`, `PaperTear`). Plain opacity fades, PowerPoint bar wipes, and empty black text slides are structurally excluded.
+2. **`starter/src/voxel-kit/`** — Real full-bleed `@remotion/three` 3D pixel/voxel engine (`voxelTextures` 22 procedural 16×16 pixel-art materials, `InfiniteVoxelFloor`, `VoxelBuilder`/`VoxelGrid`, real 3D extruded `VoxelText3D` typography, grounded HD-2D `PixelActor3D` sprite billboards, and `VoxelStage` continuous 3D camera + 2D foreground overlay). Never fake 3D worlds with flat "cutaway Lego diorama" JPEGs!
 
 ---
 
-## Core Visual & Technical Constitution
+## Core Design Principles (Read First)
 
-1. **Art & Code Separation (Zero Three.js / Blender Geometry Modeling)**:
-   - Never construct people, furniture, rooms, or geometric sculptures in Three.js or Blender.
-   - Generate bespoke editorial illustrations, empty MagicaVoxel-grade 3D isometric miniature rooms, and expressive `#00FF00` green-screen 2D/32-bit-pixel character sprites via `image-generator`; key cleanly with `scripts/key_sprite.py`; drive virtual camera motion, shallow optical DOF, physics, counters, paths, and interactive overlays deterministically in HTML/SVG/CSS/JS.
-2. **Cohesive Brand Palette (Pure Chroma × Zero-Tint Neutrals)**:
-   - **Signature Accent**: Pure Blaze Orange `#F25114` (with `#FF834A` / `#B83307` shading on 3D voxel faces).
-   - **Warm Archival Light World**: `#EFEAE0` matte paper (`56px` optional subtle grid + soft drifting diagonal sunlight Gobo), `#F6F2EA` print sheets, `#151517` ink black. Never clip glaring digital `#FFFFFF` (`P95 <= 246`).
-   - **Deep Optical Darkroom World**: `#080A0D` obsidian space with subtle warm radial light and drifting translucent optical bokeh.
-   - **Zero** web-SaaS RGB gradients/cards, **zero** subtitles (`subtitleMode: none`), **zero** top chapter progress bars.
-3. **Typography**:
-   - Chinese editorial display: `DingTalkJinBuTi` (`assets/fonts/`), Chinese literary contrast: `Songti SC` / `STSong`, English/tabular numerals: `Inter`, monospace displays: `SF Mono` / `JetBrains Mono`. Maintain decisive scale contrast (`2.5:1–4:1`) and generous negative space.
-4. **Cinema Camera, Never Static PPT**:
-   - Never lay out an act as static full-screen two-column ("character left, card right") slides at `scale(1.0 → 1.1)`.
-   - Use **one continuous physical space per world**, **one clear focal hero per beat**, **bold shot-size contrast** (`2.2×` macro ECU ↔ `1.4×` close-up ↔ `1.0×` pull-out reveal), **shallow optical DOF** on out-of-focus neighbors/backgrounds, **monotonic camera tracks** (no aimless left-right ping-pong), **velocity contrast** (calm reading breath → fast 8–12 frame whip/push/pull with 4–8 subframe 180° shutter motion blur → damped spring lock leading vocal stress by 2–6 frames).
+### Rule 0 — Script-First Originality (Anti-Template Law)
+- Every new script must invent **fresh worlds, original physical metaphors, original openings, and script-matched transitions** directly from its own narration beats.
+- NEVER clone a fixed beat count, a hardcoded room layout, or another video's opening/climax structure.
+- Read the exact words first (`transcribe_align.py`), then design 2–4 distinct physical worlds that literalize *this* script's core tension and payoff.
 
----
+### Rule 1 — Structural Anti-PPT Enforcement
+- Every 2D/2.5D scene lives inside `<CameraRig25D>` (continuous physical studio surface — warm archival paper `#F2EFE9`, optical darkroom `#0B0C10`, or architectural blueprint — with Venetian Gobo light, 50mm lens vignette, and velocity-coupled directional shutter motion blur).
+- Every world-to-world bridge MUST use a physical transition from `ae-kit/TransitionsAE.tsx`:
+  - `<VoxelDissolve>` (24×14 pixel/voxel block cascade dissolving cleanly into an already-moving 3D voxel world)
+  - `<PortalDive>` (accelerated camera dive straight through a screen/aperture)
+  - `<WhipMatch>` (10–14 frame velocity-matched directional whip-pan with motion blur)
+  - `<PaperTear>` (jagged diagonal paper tear with deckle fiber bevel)
+- **Forbidden**: bare black slides with centered text, plain `opacity` cross-fades between scenes, PowerPoint solid bar wipes, bottom subtitles, or top progress bars.
 
-## A-La-Carte Creative Toolbox (Choose Only What Fits the Script)
+### Rule 2 — Real Edge-to-Edge 3D Voxel Worlds (Zero Floating Lego JPEGs)
+- Whenever a script calls for a 3D pixel/voxel world, build it in **`<VoxelStage>` (`@remotion/three`)** — NEVER generate a flat 2D isometric cutaway diorama image!
+- **Full-Bleed Guarantee**: Always include `<InfiniteVoxelFloor>` + wide walls/horizons extending far past all camera frustum edges (`±30..40` units) so the audience is *inside* the world, never looking at a cut-off floating toy slab.
+- **Synchronous Sprite Preload Contract**: Every transparent PNG sprite used in `<PixelActor3D>` MUST be preloaded outside `<ThreeCanvas>` via `useVoxelSprites([...])` in `MainFilm.tsx` (alongside `useCinemaFonts()`), ensuring 100% crisp rendering on frame 0 with zero async race.
+- **Single-WebGL-Context Rule**: Never mount two `<ThreeCanvas>` scenes on the exact same transition frame. Alternate **2.5D `<CameraRig25D>` ↔ 3D `<VoxelStage>`** across transition seams so at most ONE WebGL context renders per frame.
 
-All primitives live in `engine/camera25d.js`, `engine/motion2d_craft.js`, and `engine/cinema_world.js`—mix freely or write bespoke SVG/DOM mechanics:
-- **Camera & Lens**: `evaluateCameraTrack`, `buildTabletopCameraTransform`, `applyStationOpticalDOF`, `computeCameraShake`, `createBokehOrbs` / `updateBokehOrbs`.
-- **Optional Spatial Transitions**: horizontal/vertical `whip`, vector-chase tracking pan, portal zoom-through (`rush_out_accel` + `match_velocity_in`), sliding architectural partition/curtain, `updatePaperTearWipe` (zero-seam jagged tear), `compute3DCardFlip` (180° Y-axis flip), `animateMorphRect` (shape morph).
-- **Optional Tactile & HD-2D Voxel Props**: `createIsoVoxelCubeSVG`, `sampleConveyorPath`, `updateSplitFlapTile`, `attachMarkerToPath`, `animateBezierDataFiber`, `animateKineticHighlight`, custom animated sprite paths (e.g., sprinting pixel loops, stacking bubbles, progress bars, split-room doors).
-
-Focused playbooks:
-- Camera grammar, shot-size contrast & optical lens craft: [references/01-cinema-camera-grammar.md](references/01-cinema-camera-grammar.md)
-- Custom 3D voxel worlds, HD-2D pixel actors, 2D drama & grid calibration: [references/02-voxel-diorama-and-2d-drama.md](references/02-voxel-diorama-and-2d-drama.md)
-- 20–30s segmented production loop, foley audio & Lead/Executor split: [references/03-segmented-pipeline-and-audio.md](references/03-segmented-pipeline-and-audio.md)
+### Rule 3 — Modular World Decomposition & Brand Identity
+- Split every film into modular world files under `src/film/worlds/World*.tsx` (**≤ 260 lines each**), orchestrated by a clean declarative `src/film/MainFilm.tsx` (**≤ 120 lines**). Never write a 900-line monolithic file.
+- **Brand Palette**: Pure Blaze Orange `#F25114` accent × Warm Archival Paper `#F2EFE9` × Deep Optical Darkroom `#0B0C10` × crisp semantic status highlights (`#22C55E` emerald / `#F43F5E` crimson / `#F59E0B` amber).
+- **Character Continuity**: Reference `assets/ip/hero_keyart.jpg`, `assets/ip/turnaround_sheet.jpg`, and `assets/ip/px_ip_ref.png` when generating bespoke 2D illustrated character poses or HD-2D pixel sprites on solid `#00FF00` green screen, then cleanly key them via `scripts/key_sprite.py`.
 
 ---
 
-## Standard Production Workflow (20–30s Act-by-Act Closed Loop)
+## End-to-End Production Workflow
 
-Slice narration into **20–30 second Acts** (always ending on clean sentence boundaries) and execute this 5-step loop per Act:
-
-1. **Word Alignment & Slice**:
+1. **Transcribe & Lock Exact Beats**:
    ```bash
-   python3 <SKILL>/scripts/transcribe_align.py --audio <vo.mp3> --out data/words.json
+   python3 <SKILL_DIR>/scripts/transcribe_align.py <voiceover.mp3> --out data/words.json
    ```
-   Slice the Act's `48 kHz` WAV and shift local `words_actXX.json` timestamps to `[0, dur]`.
-2. **Script-First Creative Director Conception (Primary Lead Model)**:
-   - Read the Act's exact spoken words and invent **original visual metaphors, room layouts, shot sizes, and transitions tailored strictly to this copy** (explicitly verifying nothing was copy-pasted from a prior video's beat order!).
-   - Plan exact world coordinates (monotonic camera progression) and the minimal bespoke art set (1–2 scenes/custom voxel rooms + 2–4 `#00FF00` green-screen poses).
-3. **Parallel Art Generation, Keying & Pixel Calibration**:
-   - Generate bespoke environments and `#00FF00` green-screen sprites via `image-generator` and inspect EVERY image with `read_file`.
-   - Key sprites cleanly with `scripts/key_sprite.py --bg-mode green` (`--target-height 512` for pixel sprites, `1024` for 2D poses).
-   - Run `scripts/calibrate_grid.py` on every diorama, real source document, and prop-coupled sprite—inspect the grid via `read_file` to extract pixel-exact `(x%, y%)` coordinates.
-4. **Foley Mix & Deterministic Stage**:
-   - Synthesize clean `earshot` foley hits matching THIS script's physical objects (zero ambient hiss) -> `scripts/mix_cinema_audio.py` -> `-14.0 LUFS` master + digital-silence `sfx_bed.wav`.
-   - Build deterministic `stage.html` (`window.__STAGE__ = { duration, width, height, setTime(t), ready }`, zero CSS transitions/keyframes, returning `{ timeS, motionSpeed, recommendedSamples }`).
-5. **Keyframe Sheet Inspection → 180° Shutter Render → QA Audit → Watch Final MP4**:
-   - Capture 8–16 keyframes (`scripts/render_cinema.py --stage stage.html --keyframes ...`) and inspect EVERY sheet via `read_file` BEFORE rendering video.
-   - Render (`scripts/render_cinema.py --stage stage.html --render --fps 30 --audio audio/master.wav --out act_draft.mp4`).
-   - Run `scripts/audit_render.py` (`--pipeline multimodal --theme mixed --aspect 16:9 --words ... --sfx-bed ... --require-audio --promote-to act_final.mp4`) requiring `exit_code == 0`.
-   - **Watch the entire promoted `act_final.mp4` via `read_file`** before delivering to the user.
+   For long films (>45s), plan and verify in 25–35s Acts (`Act 1`, `Act 2`, ...) before full assembly.
 
-## Multi-Agent Role Split
-- **Primary Model (Lead Director & Reviewer)**: Owns original script-to-visual conception, shot choreography, art review, coordinate calibration, keyframe inspection, and final MP4 watching.
-- **Executors (`delegate_task` on `antigravity` / `gemini-4-hydrogen`)**: Execute strictly scoped code/asset/render briefs (`thought_level: "high"` for choreography/stage builds, `"medium"`/`"low"` for scoped scripts/batch tasks). Lead independently verifies all outputs.
+2. **Initialize Remotion V4 Project**:
+   ```bash
+   python3 <SKILL_DIR>/scripts/init_project.py <project_dir>
+   ```
+   Copies `starter/` (including `ae-kit/`, `voxel-kit/`, `scripts/render_stills.mjs`), installs bundled fonts into `public/fonts/`, runs `npm install --prefer-offline`, and verifies `npm run typecheck`.
+
+3. **Design Director Blueprint (Script-First)**:
+   Map every spoken sentence to:
+   - Its visual world (`2.5D Studio / Darkroom` vs `3D Full-Bleed Voxel World`),
+   - Concrete physical prop/actor action (`noun -> physical object`, `verb -> real movement`, `number -> OdometerCounter / VoxelText3D`),
+   - Camera shot-size progression (ECU → Medium → Pull-Back / High Crane → Whip),
+   - Exact physical transition seam (`VoxelDissolve` / `PortalDive` / `WhipMatch` / `PaperTear`).
+
+4. **Generate & Key Bespoke Character Sprites (Only What This Script Needs)**:
+   - Generate 2D illustrated poses & 32-bit HD-2D pixel sprites on clean `#00FF00` green screen referencing `assets/ip/*`.
+   - Key transparently into `public/assets/*.png`:
+     ```bash
+     python3 <SKILL_DIR>/scripts/key_sprite.py <raw_green.jpg> public/assets/<sprite>.png
+     ```
+
+5. **Implement Modular Worlds + Declarative `MainFilm.tsx`**:
+   - Author each world cleanly under `src/film/worlds/` using `ae-kit` and `voxel-kit` (read `references/01-ae-motion-mapping-kit.md` and `references/02-voxel-world-and-2d-drama.md` for full APIs).
+   - Mix clean beat-aligned `earshot` foley SFX under the voiceover into `public/audio/master.wav` (`-14 LUFS`, zero room-tone hiss):
+     ```bash
+     python3 <SKILL_DIR>/scripts/mix_cinema_audio.py \
+       --vo public/audio/vo.wav \
+       --cues public/audio/sfx_cues.json \
+       --out-bed public/audio/sfx_bed.wav \
+       --out-master public/audio/master.wav
+     ```
+
+6. **Mandatory Pre-Render Gate (Typecheck + Keyframe Still Inspection)**:
+   ```bash
+   npm run typecheck
+   node scripts/render_stills.mjs "18,62,92,124,165,..."
+   ```
+   **Visually inspect EVERY rendered still** before full video render. Check for:
+   - Zero Z-clipping, zero text overlap (`exitStartFrame` on outgoing `<VoxelText3D>` before spawning the next!),
+   - All `<PixelActor3D>` sprites cleanly visible, unoccluded, and grounded with contact shadows,
+   - Zero floating Lego borders (100% edge-to-edge 3D floor/walls),
+   - Crisp framing and Blaze Orange focal hierarchy.
+
+7. **Full 1080p Render + Technical QA + Mandatory MP4 Watch**:
+   ```bash
+   npm run render
+   python3 <SKILL_DIR>/scripts/audit_render.py out/film_final.mp4 \
+     --pipeline multimodal --theme mixed --aspect 16:9 --sfx-bed public/audio/sfx_bed.wav
+   ```
+   Finally, **watch the rendered MP4** to verify motion fluidity, transition rhythm, lip/beat sync, and audio cleanliness before delivering.
+
+---
+
+## Reference Library
+- [`references/01-ae-motion-mapping-kit.md`](references/01-ae-motion-mapping-kit.md) — Complete 12-primitive AE → Remotion 1:1 mapping table & `ae-kit` API reference.
+- [`references/02-voxel-world-and-2d-drama.md`](references/02-voxel-world-and-2d-drama.md) — Complete `voxel-kit` (`@remotion/three`) full-bleed 3D pixel world & 2D-over-3D staging guide.
+- [`references/03-pipeline-audio-and-qa.md`](references/03-pipeline-audio-and-qa.md) — `init_project.py`, sprite keying, `earshot` foley mastering, ANGLE Metal rendering, and `audit_render.py` gates.

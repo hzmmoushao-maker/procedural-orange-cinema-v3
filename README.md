@@ -1,20 +1,26 @@
-# procedural-orange-cinema-v3
+# procedural-orange-cinema-v3 (v4.0 — Remotion + `@remotion/three` Unified Architecture)
 
-Zero-Three.js, Art-Code Separated Cinema Explainer Engine uniting:
-- **2.5D Continuous Tabletop Cinema Camera** (dramatic shot-size switching `2.2x ECU <-> 1.4x MCU <-> 1.0x Pull-Out`, 50mm f/1.4 shallow optical DOF, Venetian-blind Gobo sunlight, 4–8 subframe 180° shutter motion blur, physical marker pen, diagonal paper-tear wipe, 3D Y-axis hard-card flip).
-- **3D Isometric Voxel Dioramas + HD-2D Pixel Actors** (bespoke MagicaVoxel-style cutaway rooms seamlessly feathered onto warm editorial paper, keyed 32-bit pixel sprites, animated SVG 3D isometric voxel conveyors & mechanical split-flap counters).
-- **Bespoke 2D Anime Drama & Real Primary-Source Proof** (expressive green-screen 2D interactive IP poses, 3D perspective data/code oceans, oblique optical laser verifiers, and pixel-calibrated real-document highlighters).
+High-craft, script-driven 16:9 (1920×1080 @ 30fps) visual explainer cinema skill combining:
+- **1:1 After Effects 2D/2.5D Motion Library (`starter/src/ae-kit/`)**: `CameraRig25D`, `StaggerReveal`, `OdometerCounter`, `TrimPath` (`@remotion/paths`), `CardFlip3D`, `StampSlam`, `EditorialProofPlate`, and physical anti-PPT transitions (`VoxelDissolve`, `PortalDive`, `WhipMatch`, `PaperTear`).
+- **Full-Bleed Real 3D Voxel World Engine (`starter/src/voxel-kit/`)**: `@remotion/three` + 22 procedural 16×16 pixel-art `CanvasTexture` materials (`NearestFilter`), `InfiniteVoxelFloor`, batched `VoxelGrid`, real 3D extruded `VoxelText3D` typography, grounded HD-2D `PixelActor3D` sprite billboards, continuous 3D camera choreography, and optional 2D illustrated foreground acting (`overlay2D`).
+- **Clean Studio Media Pipeline (`scripts/`)**: `init_project.py`, `transcribe_align.py`, `key_sprite.py`, `mix_cinema_audio.py` (`earshot` foley → `-14 LUFS`, zero room-tone hiss), and `audit_render.py`.
 
-## Directory Layout
-- `SKILL.md` — Primary director workflow & visual constitution
-- `engine/` — Deterministic ES modules (`camera25d.js`, `motion2d_craft.js`, `cinema_world.js`)
-- `scripts/` — `transcribe_align.py`, `key_sprite.py`, `calibrate_grid.py`, `mix_cinema_audio.py`, `render_cinema.py`, `audit_render.py`
-- `references/` — Focused guides for camera grammar, voxel/2D art calibration, and 20–30s segmented production
-- `assets/` — Bundled display fonts (`DingTalkJinBuTi`, `Inter`, `SmileySans`, `Tinos`) and canonical IP reference sheets
+## Quick Start
 
-## Quick Self-Test
 ```bash
-python3 scripts/render_cinema.py --self-test
-python3 scripts/key_sprite.py --self-test
-python3 scripts/audit_render.py --self-test
+# 1. Scaffold a clean Remotion + @remotion/three project
+python3 scripts/init_project.py /path/to/my_film
+
+# 2. Align VO word timestamps
+python3 scripts/transcribe_align.py /path/to/voiceover.mp3 --out /path/to/my_film/data/words.json
+
+# 3. Build original modular worlds under src/film/worlds/ and compose in src/film/MainFilm.tsx
+cd /path/to/my_film
+npm run typecheck
+node scripts/render_stills.mjs "15,60,120,240"
+
+# 4. Render 1080p @ 30fps MP4 with Metal ANGLE GPU
+npm run render
 ```
+
+See [SKILL.md](SKILL.md) and `references/` for full direction, component APIs, and QA gates.
