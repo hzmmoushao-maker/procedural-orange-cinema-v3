@@ -1,14 +1,14 @@
-# procedural-orange-cinema-v3 (v4.0 — Remotion + `@remotion/three` Unified Architecture)
+# procedural-orange-cinema-v3 (v4.5 — Unified Remotion + `@remotion/three` Cinema Architecture)
 
 High-craft, script-driven 16:9 (1920×1080 @ 30fps) visual explainer cinema skill combining:
-- **1:1 After Effects 2D/2.5D Motion Library (`starter/src/ae-kit/`)**: `CameraRig25D`, `StaggerReveal`, `OdometerCounter`, `TrimPath` (`@remotion/paths`), `CardFlip3D`, `StampSlam`, `EditorialProofPlate`, and physical anti-PPT transitions (`VoxelDissolve`, `PortalDive`, `WhipMatch`, `PaperTear`).
-- **Full-Bleed Real 3D Voxel World Engine (`starter/src/voxel-kit/`)**: `@remotion/three` + 22 procedural 16×16 pixel-art `CanvasTexture` materials (`NearestFilter`), `InfiniteVoxelFloor`, batched `VoxelGrid`, real 3D extruded `VoxelText3D` typography, grounded HD-2D `PixelActor3D` sprite billboards, continuous 3D camera choreography, and optional 2D illustrated foreground acting (`overlay2D`).
-- **Clean Studio Media Pipeline (`scripts/`)**: `init_project.py`, `transcribe_align.py`, `key_sprite.py`, `mix_cinema_audio.py` (`earshot` foley → `-14 LUFS`, zero room-tone hiss), and `audit_render.py`.
+- **AE 1:1 2D/2.5D Motion & 2D Theater Library (`starter/src/ae-kit/`)**: `<IllustratedStage>` (3-layer depth-parallax hand-drawn rooms), `<MacroDocumentTrack>` (`2.4×–3.0×` optical paper macro scanner with tilt-shift DOF), `<SplitDuelStage>` (kinetic skewed VS arena), `<ActorRig2D>` (beat-reactive multi-pose acting), `<CameraRig25D>`, `<StaggerReveal>`, `<OdometerCounter>`, `<TrimPath>`, `<CardFlip3D>`, `<StampSlam>`, and strictly physical transitions (`VoxelDissolve`, `PortalDive`, `WhipMatch`, `PaperTear`).
+- **High-Density Full-Bleed 3D Voxel World Engine (`starter/src/voxel-kit/`)**: `@remotion/three` + 30 micro-AO procedural 16×16 pixel-art materials (`NearestFilter`), 9 composable 3D prop prefabs (`VoxelBookshelf`, `VoxelPlant`, `VoxelHangingLamp`, `VoxelServerRack`, `VoxelWorkstation`, `VoxelCrateStack`, `VoxelWallFrame`, `VoxelGodRay`, `VoxelFloatingParticles`), true curved 3D camera macros (`camOrbitArc`, `camCraneReveal`, `camWhipSwipe`, `camHeroPush`, `chainCameraMoves`), 5 multi-light presets, real 3D extruded `VoxelText3D`, and multi-pose `PixelActor3D`.
+- **Clean Studio Media Pipeline (`scripts/`)**: `init_project.py`, `transcribe_align.py`, `key_sprite.py`, `mix_cinema_audio.py` (`earshot` foley → `-14 LUFS`, zero hiss), and `audit_render.py`.
 
 ## Quick Start
 
 ```bash
-# 1. Scaffold a clean Remotion + @remotion/three project
+# 1. Scaffold a clean Remotion V4.5 project
 python3 scripts/init_project.py /path/to/my_film
 
 # 2. Align VO word timestamps

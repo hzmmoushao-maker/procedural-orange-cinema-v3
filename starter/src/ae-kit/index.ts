@@ -4,3 +4,7 @@ export * from './TypographyAE';
 export * from './PathsAndMasksAE';
 export * from './TransitionsAE';
 export * from './AtmosphereOverlay';
+export * from './IllustratedStage';
+export * from './MacroDocumentTrack';
+export * from './SplitDuelStage';
+export * from './ActorRig2D';
