@@ -1,74 +1,80 @@
-# 02 — High-Density 3D Voxel World Engine (`src/voxel-kit/` V4.5) & Cinema 3D Camera Macros
+# 02 — Architectural Studio Monochrome 3D Engine (`src/studio3d-kit/` V5.1) & Cinema 3D Camera Macros
 
-Build rich, full-bleed MagicaVoxel / Octopath HD-2D 3D pixel worlds in `@remotion/three` — NEVER sparse bare boxes, NEVER linear slideshow rail pans, and NEVER flat 2D cutaway diorama JPEGs!
+Build calm, museum-grade Tadao Ando / Dieter Rams architectural studio 3D scenes in `@remotion/three` that blend **100% seamlessly** with V5.1 2D editorial typography — **ZERO Minecraft toy-box clutter, ZERO rainbow props, ZERO fluorescent LEDs, and ZERO noisy 16×16 pixel-tiled floors!**
 
-## 1. 30 Micro-AO Procedural 16×16 Pixel Materials (`voxelTextures.ts`)
-Every material applies subtle top-left rim highlights + bottom-right 1px corner AO creases with `THREE.NearestFilter` + `SRGBColorSpace`:
-- **Architecture & Studio**: `oak_plank`, `oak_dark`, `cream_tile`, `warm_wall`, `brick_cream`, `carpet_weave`, `brass_trim`, `window_sun`, `chalkboard`, `paper_stack`
-- **Industrial & Tech**: `slate_tile`, `slate_dark`, `steel_panel`, `conveyor`, `indigo_check`, `glass_teal`, `server_rack_front`
-- **Environmental Life & Rich Decor**: `terracotta_pot`, `foliage_pixel`, `book_spine_row`, `warm_lamp_glow`, `gold_ingot`, `amber_gold`
-- **Brand & Active Emissives**: `blaze_orange`, `orange_glow`, `crt_screen`, `crt_orange`, `crt_error`, `emerald_ok`, `crimson_alert`
+---
 
-## 2. High-Density Composable 3D Prop Prefabs (`VoxelProps.tsx`)
-**Mandatory 5× Richness Rule**: Every 3D voxel room MUST combine full-bleed architecture (`<InfiniteVoxelFloor>` + wide walls/pillars) with **at least 4–6 rich environmental prop & atmosphere elements** so rooms look handcrafted and alive:
-- `<VoxelBookshelf position={[x, y, z]} rotationY? scale? />` — packed multi-color studio shelves + top decor
-- `<VoxelPlant position={[x, y, z]} scale? />` — terracotta pot + gently swaying layered pixel foliage
-- `<VoxelHangingLamp position={[x, y, z]} cordHeight? lightIntensity? showBeam? />` — pendant brass lamp + warm local light + soft volumetric cone
-- `<VoxelWorkstation position={[x, y, z]} status?: 'ok' | 'busy' | 'error' />` — oak desk, dual pixel monitors, keyboard, mug, papers, status beacon
-- `<VoxelServerRack position={[x, y, z]} status?: 'ok' | 'warn' | 'error' />` — server tower with blinking LEDs & orange trim
-- `<VoxelCrateStack position={[x, y, z]} accent? />` — stacked wooden/orange/paper cargo boxes
-- `<VoxelWallFrame position={[x, y, z]} width? height? mat? />` — brass-framed chalkboard/art wall panels breaking up empty walls
-- `<VoxelGodRay position={[x, y, z]} rotationZ? width? height? color? />` — angled volumetric sunlit Tyndall shaft
-- `<VoxelFloatingParticles count? bounds? center? color? />` — drifting 3D pixel dust motes / Blaze Orange sparks
+## 1. Smooth Architectural PBR Material Library (`studioMaterials.ts`)
 
-## 3. True Cinema 3D Camera Macros (`voxelCameraMacros.ts`)
-**NEVER pan horizontally left-to-right across booths like a flat rail slideshow!** Compose bold curved 3D flight with `chainCameraMoves(...)`:
+All materials use subtle procedural micro-grain with `THREE.LinearMipmapLinearFilter` (smooth, zero pixel flicker) and strictly honor the **85 / 12 / 3 Blaze Orange Color Quota**:
+
+- **85% Calm Surfaces**: `plaster_light` (`#EFEAE0`), `limestone_floor` (`#EAE4D8`), `obsidian_floor` (`#11141B`), `obsidian_matte` (`#181C25`), `navy_floor` (`#101724`)
+- **12% Sculptural Architecture**: `travertine` (`#E3DCCF`), `warm_concrete` (`#C6BEB0`), `graphite_matte` (`#222631`), `titanium_brushed` (`#8E96A4`), `smoked_bronze` (`#39332D`), `warm_slit` (`#B59B78`)
+- **3% Single Active Focal Accent**: `blaze_orange` (`#F25114`), `blaze_emissive` (`#F25114` emissive glow), `crimson_alert` (`#E11D48` warning state)
+
+---
+
+## 2. Chamfered Architectural Geometry (`studioGeometry.ts`) & Primitives (`StudioProps3D.tsx`)
+
+Never build hero objects from raw sharp-edged Lego cubes! Use chamfered beveled architectural primitives so every monolith and floor slab catches crisp studio rim speculars:
+
+- **`<StudioStage3D preset keyframes handheldDrift shutterBlur vignette overlay2D>`**
+  4 museum-grade lighting & horizon-fog presets:
+  - `'gallery_daylight'` — warm sunlit plaster cyclorama (`#EFEAE0`), matches `<CameraRig25D theme="paper">` seamlessly!
+  - `'warm_limestone'` — golden museum stone studio (`#E8E1D4`)
+  - `'obsidian_darkroom'` — deep architectural matte darkroom (`#0B0D12`) with crisp Blaze Orange rim, matches `<CameraRig25D theme="darkroom">` seamlessly!
+  - `'architectural_navy'` — technical drafting darkroom (`#0D1422`)
+- **`<StudioFloor variant="daylight" | "darkroom" | "navy" />`** — seamless micro-grain architectural limestone/basalt floor merging cleanly into horizon fog.
+- **`<GalleryCycloramaWall theme="daylight" | "darkroom" showBench />`** — calm gallery plaster/slate backdrop with thin vertical hairline reveals & low architectural bench (preserves 85%+ open negative space so foreground `HouZunSongTi` typography needs NO dark box scrim!).
+- **`<MonolithColumns xs={[-11.5, -7.8, 7.8, 11.5]} matId="obsidian_matte" />`** — silent distant columns adding depth without visual noise.
+- **`<BevelMonolith position size material accent="none" | "inlaid_strip" | "top_filament" popStartFrame />`** — chamfered travertine/obsidian plinth with recessed base shoe. Put `accent="inlaid_strip"` ONLY on the single hero focal plinth!
+- **`<OpticalGrooveLine position length width />`** — flush recessed Blaze Orange `#F25114` linear floor light channel.
+- **`<CantileverTower position floors riseStartFrame leanStartFrame collapseFrame />`** — Mies-style cantilevered limestone floor plates + smoked-bronze structural cores with realistic fracture & gravity collapse!
+- **`<CeramicPebbles startFrame count spreadX spreadZ />`** — smooth matte ceramic river-pebbles (90% limestone/ash/charcoal + 10% Blaze Orange) with damped physical bounces.
+- **`<SculptedText3D text position cellSize={0.054} fontSizePx={32} popStartFrame exitStartFrame />`** — ultra-fine laser-cut beveled 3D typography (retract cleanly via `exitStartFrame` before mounting a second title in the same sightline).
+
+---
+
+## 3. True Cinema 3D Camera Macros (Re-exported from `src/studio3d-kit/`)
+
+Compose smooth monotonic 3D camera flights with `chainCameraMoves(...)` — never pan flatly back-and-forth left-right:
+
 ```tsx
+import {
+  BevelMonolith,
+  camCraneReveal,
+  camHeroPush,
+  camOrbitArc,
+  chainCameraMoves,
+  GalleryCycloramaWall,
+  StudioFloor,
+  StudioStage3D,
+} from '../studio3d-kit';
+
 const CAM_KEYS = chainCameraMoves(
-  camHeroPush({
-    startFrame: 0, endFrame: 65,
-    target: [0, 2.5, -2], angleDeg: -24,
-    startDist: 14, endDist: 8.5, startHeight: 3.4, endHeight: 3.0,
-  }),
   camOrbitArc({
-    startFrame: 65, endFrame: 155,
-    center: [0, 2.4, -2], radius: 8.5, endRadius: 11.2,
-    startHeight: 3.0, endHeight: 6.2,
-    startAngleDeg: -24, endAngleDeg: 34, steps: 7,
+    startFrame: 0, endFrame: 90,
+    center: [0, 2.2, -1.6], radius: 13.8, endRadius: 12.6,
+    startHeight: 4.0, endHeight: 4.4,
+    startAngleDeg: -14, endAngleDeg: 8, fov: 36, steps: 6,
   }),
-  camWhipSwipe({
-    startFrame: 155, durationFrames: 12,
-    fromPos: [6.2, 6.2, 7.3], fromLookAt: [0, 2.4, -2],
-    toPos: [-4.5, 4.2, 9.5], toLookAt: [-5.5, 2.2, -4.0],
+  camHeroPush({
+    startFrame: 90, endFrame: 170,
+    target: [2.6, 2.5, -1.6], angleDeg: 8,
+    startDist: 11.8, endDist: 9.6, startHeight: 4.4, endHeight: 3.4,
+    startFov: 36, endFov: 34, ease: 'aeBrake',
   }),
   camCraneReveal({
-    startFrame: 167, endFrame: 240,
-    fromPos: [-4.5, 4.2, 9.5], fromLookAt: [-5.5, 2.2, -4.0],
-    toPos: [0, 11.5, 19.5], toLookAt: [0, 3.2, -4.0], ease: 'expoOut',
+    startFrame: 170, endFrame: 260,
+    fromPos: [3.9, 3.4, 7.9], fromLookAt: [2.6, 2.5, -1.6],
+    toPos: [4.8, 11.2, 10.6], toLookAt: [0, 0.3, -1.8],
+    fromFov: 34, toFov: 38, ease: 'aeBrake',
   })
 );
 ```
-- `camOrbitArc` samples true circular 3D points so the camera sweeps smoothly along a real curve; `camWhipSwipe` automatically triggers `<VoxelStage>` velocity-coupled directional blur!
 
-## 4. 5 Multi-Light Cinema Presets (`VoxelStage.tsx`)
-All presets include soft 3-point key/rim lighting PLUS a rear bounce fill light so dark industrial rooms never crush into dead black wall voids:
-- `'warm_atelier'` — sunlit editorial studio/workshop
-- `'command_split'` — warm mezzanine × cool industrial slate bay
-- `'indigo_arena'` — dramatic nocturnal stage with Blaze Orange rim
-- `'golden_sunset_rooftop'` — warm amber twilight rooftop/command deck
-- `'blueprint_lab'` — crisp architectural navy tech lab with bright drafting spots
+---
 
-## 5. Multi-Pose Grounded HD-2D Actors (`PixelActor3D.tsx`) & 3D Voxel Typography (`VoxelText3D.tsx`)
-**Preload Contract**: Preload EVERY sprite path used in `src` or `poses[]` outside `<ThreeCanvas>` in `MainFilm.tsx` via `useVoxelSprites(VOXEL_SPRITES)`!
-```tsx
-<PixelActor3D
-  position={[-4.2, 0, 2.2]}
-  height={2.8}
-  poses={[
-    { startFrame: 0, src: 'assets/px_bot_calm.png', anim: 'idle', tag: '就绪' },
-    { startFrame: 78, src: 'assets/px_bot_panic.png', anim: 'panic', tag: '过载!', tagBorder: '#E11D48' },
-    { startFrame: 165, src: 'assets/px_bot_ready.png', anim: 'cheer', tag: '搞定 ✓', tagBorder: '#22C55E' },
-  ]}
-/>
-```
-- Always retract outgoing `<VoxelText3D>` using `exitStartFrame` (and unmount cleanly) before introducing a second `<VoxelText3D>` in the same sightline!
+## 4. Opt-In Legacy Pixel/Voxel Mode (`src/voxel-kit/`)
+
+`starter/src/voxel-kit/` remains bundled **strictly for opt-in retro pixel-art episodes** when the user explicitly asks for pixel/Minecraft/HD-2D voxel characters (`<VoxelStage>`, `<PixelActor3D>`). Even when opted in, never pile rainbow book spines, fluorescent green lamps, or checkerboard towers — keep materials low-saturation monochrome with a single Blaze Orange anchor.

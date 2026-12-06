@@ -56,7 +56,7 @@ def main() -> None:
     (dest / "data").mkdir(parents=True, exist_ok=True)
     (dest / "out").mkdir(parents=True, exist_ok=True)
 
-    print(f"Scaffolded Remotion V5.0 Cinema project at: {dest}")
+    print(f"Scaffolded Remotion V5.1 Architectural Cinema project at: {dest}")
 
     if not args.skip_install:
         print("Installing dependencies (npm install --prefer-offline --no-audit --no-fund)...")

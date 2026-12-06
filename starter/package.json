@@ -1,6 +1,6 @@
 {
-  "name": "procedural-orange-cinema-v5",
-  "version": "5.0.0",
+  "name": "procedural-orange-cinema-v51",
+  "version": "5.1.0",
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",

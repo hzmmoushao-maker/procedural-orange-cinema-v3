@@ -72,3 +72,21 @@ If an element does not represent a **real physical artifact** (a paper sheet, bo
      const fHook = clock.frameAt('真正的瓶颈', -0.05);
      ```
      This eliminates brittle hand-calculated frame offsets and guarantees dead-on narration sync.
+
+---
+
+## 5. Unified 3D Architectural Discipline (V5.1 — Zero Toy-Box 3D Clutter!)
+
+The **85 / 12 / 3 Color Quota** and **De-Boxing Law** govern 3D scenes just as strictly as 2D scenes. 2D magazine frames cutting into noisy, saturated Minecraft rooms destroys aesthetic cohesion.
+
+### Default 3D Engine: Architectural Studio Monochrome 3D (`src/studio3d-kit/`)
+- **85%+ Calm Negative Space**: Seamless micro-grain warm plaster (`gallery_daylight`, `#EFEAE0`) or deep matte obsidian concrete (`obsidian_darkroom`, `#0B0D12`) merging naturally into studio horizon fog.
+- **~12% Sculptural Architectural Mass**: Chamfered travertine, warm concrete, matte graphite, brushed titanium, and smoked bronze (`getBevelBoxGeometry` — crisp studio rim catchlights, zero raw Lego boxes).
+- **Strictly 1 Active Focal Anchor in Blaze Orange (`#F25114`)**: One inlaid vertical light strip, one recessed floor groove (`<OpticalGrooveLine>`), or one focal keystone.
+
+### Explicitly Banned 3D Anti-Patterns
+1. **No Minecraft Toy-Box Clutter**: Never cram 4–6 decorative props into a room just to fill empty space (no rainbow bookshelves, no bright green pixel plants, no red terracotta pots, no bright orange/yellow wall paintings).
+2. **No Blinking Server LEDs / Fluorescent Green Lamps**: Never light up dark 3D scenes with green desk lamps, cyan/orange CRT monitors, or red/green blinking server racks.
+3. **No Checkerboard Towers or Confetti Particles**: Build 3D structures as clean architectural models (`<CantileverTower>` limestone floor slabs + recessed dark-bronze cores) and replace giant floating hexagonal particles & hard-edged cone beams with clean directional shadows and atmospheric fog.
+4. **No Noisy 16×16 `NearestFilter` Plank Floors**: Use `<StudioFloor>` smooth micro-grain architectural limestone/basalt (`LinearMipmapLinearFilter`) so camera motion stays silky and flicker-free.
+
