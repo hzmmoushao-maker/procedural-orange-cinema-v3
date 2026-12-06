@@ -39,7 +39,7 @@ Unified **Remotion + `@remotion/three` V4.5** cinema explainer skill. Every visu
 
 ### Rule 1 — Structural Anti-PPT Enforcement
 - Every world transition MUST use `<VoxelDissolve>`, `<PortalDive>`, `<WhipMatch>`, or `<PaperTear>`.
-- **Forbidden**: bare black text slides, plain `opacity` cross-fades, PowerPoint solid bar wipes, bottom subtitles, top progress bars, or static single-pose characters sitting still for > 2s.
+- **Forbidden**: bare black text slides, plain `opacity` cross-fades, PowerPoint solid bar wipes, bottom subtitles, top progress bars, corner chapter-pill bars, or static single-pose characters sitting still for > 2s.
 
 ### Rule 2 — High-Density Full-Bleed 3D Voxel Worlds (Zero Sparse Boxes & Zero Floating Lego JPEGs)
 - NEVER generate flat 2D isometric cutaway diorama JPEGs to fake 3D! Build real `@remotion/three` worlds with `<InfiniteVoxelFloor>` + full-width walls (`x ∈ [-34, 34]`).
