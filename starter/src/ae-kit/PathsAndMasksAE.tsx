@@ -270,6 +270,8 @@ export interface OpticalSpotlight {
   rect: [number, number, number, number];
   /** Optional frameless HouZunSongTi callout anchored beside the spotlight */
   label?: string;
+  /** Lock callout placement to prevent mid-zoom flipping ('auto' | 'top' | 'bottom') */
+  labelPosition?: 'auto' | 'top' | 'bottom';
 }
 
 export interface OpticalShotFrameProps {
@@ -354,6 +356,7 @@ export const OpticalShotFrame: React.FC<OpticalShotFrameProps> = ({
   let spotWeight = 0;
   let rect: [number, number, number, number] = [0, 0, imageWidth, imageHeight];
   let activeLabel: string | undefined;
+  let activeLabelPos: 'auto' | 'top' | 'bottom' = 'auto';
 
   if (activeIdx >= 0) {
     const cur = spots[activeIdx];
@@ -381,6 +384,7 @@ export const OpticalShotFrame: React.FC<OpticalShotFrameProps> = ({
       rect = cur.rect;
     }
     activeLabel = cur.label;
+    activeLabelPos = cur.labelPosition ?? 'auto';
   }
 
   const [rx, ry, rw, rh] = rect;
@@ -400,7 +404,8 @@ export const OpticalShotFrame: React.FC<OpticalShotFrameProps> = ({
   const driftRot = smoothNoise1D(frame * 0.016, 19) * 0.18 * handheldDrift;
 
   const imgTransform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(5)})`;
-  const placeLabelBelow = retTop < 64;
+  const placeLabelBelow =
+    activeLabelPos === 'bottom' ? true : activeLabelPos === 'top' ? false : retTop < 72;
 
   return (
     <div

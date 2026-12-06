@@ -12,7 +12,7 @@ High-craft, script-driven 16:9 (1920×1080 @ 30fps) visual explainer cinema skil
 python3 scripts/init_project.py /path/to/my_film
 
 # 2. Align VO word timestamps
-python3 scripts/transcribe_align.py /path/to/voiceover.mp3 --out /path/to/my_film/data/words.json
+python3 scripts/transcribe_align.py --audio /path/to/voiceover.mp3 --out /path/to/my_film/data/words.json --fps 30
 
 # 3. Build original modular worlds under src/film/worlds/ and compose in src/film/MainFilm.tsx
 # 4. Re-subset HouZunSongTi to include all new Chinese glyphs (~80-180 KB)

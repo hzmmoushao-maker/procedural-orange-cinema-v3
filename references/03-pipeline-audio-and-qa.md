@@ -8,7 +8,7 @@ Instantiates `starter/`, copies bundled fonts (`DingTalkJinBuTi.ttf`, `SmileySan
 
 ## 2. Transcription & Semantic Beat Alignment
 ```bash
-python3 <SKILL_DIR>/scripts/transcribe_align.py <voiceover.mp3> --out data/words.json
+python3 <SKILL_DIR>/scripts/transcribe_align.py --audio <voiceover.mp3> --out data/words.json --fps 30
 ```
 Bind motion directly to spoken clauses inside TSX via `createBeatClock(words.segments, 30)` (`clock.frameAt("台词片段", offsetSec)`). For films longer than 45s, design and verify Act-by-Act (25–35s slices) before full-length assembly.
 
@@ -24,7 +24,7 @@ python3 <SKILL_DIR>/scripts/subset_fonts.py <project_dir>
 ## 4. Clean Green-Screen Sprite Keying
 Generate 2D illustrated poses and 32-bit HD-2D pixel sprites on solid `#00FF00` chroma green (never checkered/white backgrounds), then extract crisp alpha PNGs:
 ```bash
-python3 <SKILL_DIR>/scripts/key_sprite.py raw_pose.jpg public/assets/pose_hero.png
+python3 <SKILL_DIR>/scripts/key_sprite.py --input raw_pose.jpg --output public/assets/pose_hero.png --bg-mode green
 ```
 
 ## 5. Beat-Aligned `earshot` Foley & `-14 LUFS` Mastering (Zero Hiss!)

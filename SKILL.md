@@ -62,7 +62,7 @@ Unified **Remotion + `@remotion/three` V5.0 — 16:9 Editorial Visual Constituti
 
 1. **Transcribe & Lock Exact Beats**:
    ```bash
-   python3 <SKILL_DIR>/scripts/transcribe_align.py <voiceover.mp3> --out data/words.json
+   python3 <SKILL_DIR>/scripts/transcribe_align.py --audio <voiceover.mp3> --out data/words.json --fps 30
    ```
    For long films (>45s), design & verify in 25–35s Acts before full assembly.
 
@@ -84,7 +84,7 @@ Unified **Remotion + `@remotion/three` V5.0 — 16:9 Editorial Visual Constituti
    - Generate character-free 16:9 illustrated backgrounds (`public/assets/bg_*.jpg`) for `<IllustratedStage>`, or place real screenshots/documents under `public/assets/` for `<OpticalShotFrame>`.
    - Generate multi-expression 2D character poses & 32-bit HD-2D pixel sprites on solid `#00FF00` green screen referencing `assets/ip/*`, then extract crisp alpha PNGs:
      ```bash
-     python3 <SKILL_DIR>/scripts/key_sprite.py <raw_green.jpg> public/assets/<sprite>.png
+     python3 <SKILL_DIR>/scripts/key_sprite.py --input <raw_green.jpg> --output public/assets/<sprite>.png --bg-mode green
      ```
 
 5. **Implement Modular Worlds + Subset `HouZunSongTi` + Mix Clean `earshot` Audio**:
