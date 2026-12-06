@@ -1,6 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { aeInterp, BRAND, Camera25DKeyframe, evalCameraTrack } from './aeCurves';
+import { aeInterp, BRAND, Camera25DKeyframe, evalCameraTrack, smoothNoise1D } from './aeCurves';
 
 export interface MacroDocumentLine {
   id: string;
@@ -48,6 +48,9 @@ export const MacroDocumentTrack: React.FC<MacroDocumentTrackProps> = ({
   const cam = evalCameraTrack(frame, keyframes);
   const isPaper = theme === 'paper';
   const sheenPos = aeInterp(frame, [0, 90], [-30, 130], 'linear');
+  const driftX = smoothNoise1D(frame * 0.022, 4) * 3.8;
+  const driftY = smoothNoise1D(frame * 0.019, 9) * 2.8;
+  const driftRot = smoothNoise1D(frame * 0.017, 17) * 0.22;
 
   return (
     <AbsoluteFill
@@ -67,21 +70,21 @@ export const MacroDocumentTrack: React.FC<MacroDocumentTrackProps> = ({
           alignItems: 'center',
           justifyContent: 'center',
           transformStyle: 'preserve-3d',
-          transform: `scale(${cam.zoom}) rotateZ(${cam.rotZ}deg) translate3d(${-cam.x}px, ${-cam.y}px, 0)`,
+          transform: `scale(${cam.zoom}) rotateZ(${(cam.rotZ + driftRot).toFixed(2)}deg) translate3d(${(-cam.x + driftX).toFixed(1)}px, ${(-cam.y + driftY).toFixed(1)}px, 0)`,
         }}
       >
-        {/* Physical 3D-Tilted Tactile Archival Document Sheet */}
+        {/* Physical 3D-Tilted Tactile Archival Document Sheet (V5.0 sharp editorial paper edges) */}
         <div
           style={{
             position: 'relative',
             width: 1180,
             padding: '44px 56px',
-            borderRadius: 16,
+            borderRadius: 4,
             backgroundColor: isPaper ? '#FAF6EE' : '#141822',
-            border: `2px solid ${isPaper ? 'rgba(23,22,21,0.16)' : 'rgba(255,255,255,0.14)'}`,
+            border: `1.5px solid ${isPaper ? 'rgba(21,20,19,0.18)' : 'rgba(255,255,255,0.14)'}`,
             boxShadow: isPaper
               ? '0 40px 100px rgba(24,20,14,0.28), 0 4px 0 #E5DEC9, 0 8px 0 #D8CEB8'
-              : '0 42px 110px rgba(0,0,0,0.75), 0 0 0 1px rgba(242,81,20,0.22)',
+              : '0 42px 110px rgba(0,0,0,0.75), 0 0 0 1px rgba(242,81,20,0.16)',
             transform: `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`,
             overflow: 'hidden',
           }}
@@ -96,32 +99,31 @@ export const MacroDocumentTrack: React.FC<MacroDocumentTrackProps> = ({
             }}
           />
 
-          {/* Document Classification Header */}
+          {/* Archival Editorial Header (Zero SaaS pill badges) */}
           <div
             style={{
               display: 'flex',
               justifyContent: 'space-between',
-              alignItems: 'center',
-              paddingBottom: 20,
-              marginBottom: 26,
-              borderBottom: `2px solid ${isPaper ? 'rgba(23,22,21,0.12)' : 'rgba(255,255,255,0.1)'}`,
+              alignItems: 'baseline',
+              paddingBottom: 18,
+              marginBottom: 24,
+              borderBottom: `1.5px solid ${isPaper ? 'rgba(21,20,19,0.14)' : 'rgba(255,255,255,0.12)'}`,
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               <div
                 style={{
-                  width: 12,
-                  height: 12,
+                  width: 3,
+                  height: 22,
                   backgroundColor: BRAND.orange,
-                  borderRadius: 2,
                 }}
               />
               <span
                 style={{
-                  fontFamily: BRAND.fontMono,
-                  fontSize: 18,
-                  fontWeight: 800,
-                  letterSpacing: '0.14em',
+                  fontFamily: BRAND.fontEditorial,
+                  fontSize: 24,
+                  fontWeight: 700,
+                  letterSpacing: '0.05em',
                   color: isPaper ? BRAND.paperInk : BRAND.darkInk,
                 }}
               >
@@ -130,26 +132,23 @@ export const MacroDocumentTrack: React.FC<MacroDocumentTrackProps> = ({
             </div>
             <span
               style={{
-                fontFamily: BRAND.fontMono,
-                fontSize: 14,
-                fontWeight: 800,
+                fontFamily: BRAND.fontLatinItalic,
+                fontStyle: 'italic',
+                fontSize: 18,
                 color: BRAND.orange,
-                backgroundColor: BRAND.orangeSoft,
-                padding: '6px 14px',
-                borderRadius: 6,
-                letterSpacing: '0.12em',
+                letterSpacing: '0.03em',
               }}
             >
-              {docBadge}
+              {docBadge.toLowerCase()}
             </span>
           </div>
 
-          {/* Document Clauses with Animated Highlight Sweeps & Redline Strikes */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+          {/* Document Clauses separated strictly by crisp archival hairlines (zero box-in-box rows) */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             {lines.map((line, i) => {
               const hlP =
                 line.highlightFrame !== undefined
-                  ? aeInterp(frame, [line.highlightFrame, line.highlightFrame + 14], [0, 1], 'expoOut')
+                  ? aeInterp(frame, [line.highlightFrame, line.highlightFrame + 14], [0, 1], 'aeBrake')
                   : 0;
               const stP =
                 line.strikeFrame !== undefined
@@ -162,20 +161,23 @@ export const MacroDocumentTrack: React.FC<MacroDocumentTrackProps> = ({
                   style={{
                     position: 'relative',
                     display: 'flex',
-                    alignItems: 'center',
-                    gap: 18,
-                    padding: '10px 14px',
-                    borderRadius: 8,
-                    backgroundColor: isPaper ? 'rgba(23,22,21,0.03)' : 'rgba(255,255,255,0.03)',
+                    alignItems: 'baseline',
+                    gap: 20,
+                    padding: '15px 6px',
+                    borderBottom:
+                      i < lines.length - 1
+                        ? `1px solid ${isPaper ? 'rgba(21,20,19,0.09)' : 'rgba(255,255,255,0.08)'}`
+                        : 'none',
                   }}
                 >
                   <span
                     style={{
-                      fontFamily: BRAND.fontMono,
-                      fontSize: 15,
-                      fontWeight: 800,
+                      fontFamily: BRAND.fontEditorial,
+                      fontSize: 18,
+                      fontWeight: 700,
                       color: BRAND.orange,
-                      minWidth: 74,
+                      minWidth: 52,
+                      letterSpacing: '0.16em',
                     }}
                   >
                     {line.tag ?? `0${i + 1}`}
@@ -187,21 +189,22 @@ export const MacroDocumentTrack: React.FC<MacroDocumentTrackProps> = ({
                           position: 'absolute',
                           inset: '-2px -8px',
                           backgroundColor: BRAND.orange,
-                          opacity: isPaper ? 0.24 : 0.34,
+                          opacity: isPaper ? 0.22 : 0.32,
                           transformOrigin: 'left center',
                           transform: `scaleX(${hlP}) skewX(-8deg)`,
-                          borderRadius: 4,
+                          borderRadius: 2,
                         }}
                       />
                     )}
                     <span
                       style={{
                         position: 'relative',
-                        fontFamily: BRAND.fontDisplay,
-                        fontSize: 36,
-                        fontWeight: 800,
+                        fontFamily: BRAND.fontEditorial,
+                        fontSize: 38,
+                        fontWeight: 700,
                         color: isPaper ? BRAND.paperInk : BRAND.darkInk,
-                        opacity: stP > 0.5 ? 0.48 : 1,
+                        opacity: stP > 0.5 ? 0.44 : 1,
+                        letterSpacing: '0.03em',
                       }}
                     >
                       {line.text}
@@ -213,11 +216,11 @@ export const MacroDocumentTrack: React.FC<MacroDocumentTrackProps> = ({
                           left: -6,
                           right: -6,
                           top: '52%',
-                          height: 5,
+                          height: 4,
                           backgroundColor: BRAND.crimson,
                           transformOrigin: 'left center',
                           transform: `scaleX(${stP}) rotate(-1deg)`,
-                          borderRadius: 3,
+                          borderRadius: 2,
                         }}
                       />
                     )}

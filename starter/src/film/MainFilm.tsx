@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from 'remo
 import {
   CameraRig25D,
   DepthLayer,
+  FramelessLabel,
   StaggerReveal,
   useCinemaFonts,
   VoxelDissolve,
@@ -32,17 +33,27 @@ const StarterWorld25D: React.FC = () => (
   <CameraRig25D
     theme="paper"
     keyframes={[
-      { frame: 0, x: 0, y: 0, zoom: 1.25 },
-      { frame: 160, x: 0, y: 0, zoom: 1.0, ease: 'expoOut' },
+      { frame: 0, x: 0, y: 0, zoom: 1.18 },
+      { frame: 160, x: 0, y: 0, zoom: 1.0, ease: 'aeBrake' },
     ]}
   >
-    <DepthLayer x={0} y={0} z={0}>
+    <DepthLayer x={0} y={-24} z={0}>
       <StaggerReveal
-        text="SCRIPT-FIRST CINEMA"
+        text="文案驱动影像"
+        latinAccent="editorial cinema"
         startFrame={6}
-        fontSize={88}
+        fontSize={92}
         color={BRAND.paperInk}
         highlightUnderline
+      />
+    </DepthLayer>
+    <DepthLayer x={0} y={130} z={40}>
+      <FramelessLabel
+        index="01"
+        text="去框化排版与光学微动效"
+        startFrame={26}
+        fontSize={38}
+        theme="paper"
       />
     </DepthLayer>
   </CameraRig25D>

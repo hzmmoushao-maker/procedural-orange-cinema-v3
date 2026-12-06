@@ -3,7 +3,7 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { AE_EASE, AeEaseName } from '../ae-kit/aeCurves';
+import { AE_EASE, AeEaseName, smoothNoise1D } from '../ae-kit/aeCurves';
 
 export interface VoxelClockContextValue {
   frame: number;
@@ -68,9 +68,10 @@ const VoxelCameraController: React.FC<{ keyframes: VoxelCameraKeyframe[] }> = ({
 
   useLayoutEffect(() => {
     const cam = sampleVoxelCamera(frame, keyframes);
-    const driftX = Math.sin(frame * 0.04) * 0.06;
-    const driftY = Math.cos(frame * 0.032) * 0.04;
-    camera.position.set(cam.pos[0] + driftX, cam.pos[1] + driftY, cam.pos[2]);
+    const driftX = smoothNoise1D(frame * 0.024, 1) * 0.085;
+    const driftY = smoothNoise1D(frame * 0.021, 7) * 0.055;
+    const driftZ = smoothNoise1D(frame * 0.018, 13) * 0.035;
+    camera.position.set(cam.pos[0] + driftX, cam.pos[1] + driftY, cam.pos[2] + driftZ);
     camera.lookAt(cam.lookAt[0], cam.lookAt[1], cam.lookAt[2]);
     if (camera instanceof THREE.PerspectiveCamera) {
       camera.fov = cam.fov;

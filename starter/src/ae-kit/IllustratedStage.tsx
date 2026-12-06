@@ -1,6 +1,6 @@
 import React, { useId } from 'react';
-import { AbsoluteFill, Img, staticFile, useCurrentFrame } from 'remotion';
-import { Camera25DKeyframe, evalCameraTrack } from './aeCurves';
+import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Camera25DKeyframe, evalCameraTrack, smoothNoise1D } from './aeCurves';
 
 export interface IllustratedStageProps {
   /** Bespoke 16:9 illustrated environmental room/backdrop (relative to public/, e.g. 'assets/bg_atelier.jpg') */
@@ -9,48 +9,56 @@ export interface IllustratedStageProps {
   keyframes: Camera25DKeyframe[];
   /** Subtle background optical defocus so midground characters & kinetic props pop cleanly */
   bgBlurPx?: number;
-  /** Optional dark/warm vignette tint opacity (0..0.6) */
+  /** Optional dark/warm vignette tint opacity */
   moodTint?: string;
+  /** Organic non-periodic handheld drift multiplier (default 1) */
+  handheldDrift?: number;
   /** Enable velocity-coupled directional shutter blur on fast camera whips */
   shutterBlur?: boolean;
   /** Optional foreground out-of-focus framing elements (moves at 1.28x parallax speed!) */
   foreground?: React.ReactNode;
-  /** Midground characters (<ActorRig2D>), kinetic typography & interactive physical props (1.0x plane) */
+  /** Midground characters (<ActorRig2D>), frameless typography & interactive physical props (1.0x plane) */
   children: React.ReactNode;
 }
 
 /**
- * 3-Layer Depth-Parallax 2D Illustrated Theater Stage (V4.5)
- * Replaces flat CSS grids with real bespoke illustrated rooms, multi-plane optical parallax,
- * extreme zoom range (1.0x -> 2.6x), and directional shutter motion blur!
+ * 3-Layer Depth-Parallax 2D Illustrated Theater Stage (V5.0: Organic Handheld Noise Drift)
  */
 export const IllustratedStage: React.FC<IllustratedStageProps> = ({
   backgroundSrc,
   keyframes,
   bgBlurPx = 1.6,
   moodTint = 'rgba(14, 12, 10, 0.14)',
+  handheldDrift = 1,
   shutterBlur = true,
   foreground,
   children,
 }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const filterId = useId().replace(/:/g, '');
   const cam = evalCameraTrack(frame, keyframes);
 
-  const breathX = Math.sin(frame * 0.042) * 2.2;
-  const breathY = Math.cos(frame * 0.036) * 1.6;
+  const sec = frame / Math.max(1, fps);
+  const driftX = smoothNoise1D(sec * 0.23, 7) * 6.5 * handheldDrift;
+  const driftY = smoothNoise1D(sec * 0.18, 19) * 4.5 * handheldDrift;
+  const driftRot = smoothNoise1D(sec * 0.14, 29) * 0.2 * handheldDrift;
+  const driftScale = 1 + smoothNoise1D(sec * 0.2, 41) * 0.004 * handheldDrift;
+
   const blurX = shutterBlur ? Math.min(26, Math.abs(cam.vx) * 0.22) : 0;
   const blurY = shutterBlur ? Math.min(26, Math.abs(cam.vy) * 0.22) : 0;
   const useDirBlur = blurX > 1.2 || blurY > 1.2;
 
-  // True 3-plane parallax multipliers (BG slower, Mid 1.0x, FG faster!)
-  const bgScale = 1.18 + (cam.zoom - 1) * 0.72;
-  const bgTx = -(cam.x + breathX) * 0.65;
-  const bgTy = -(cam.y + breathY) * 0.65;
+  const zoomLive = cam.zoom * driftScale;
+  const rotLive = cam.rotZ + driftRot;
 
-  const fgScale = 1.0 + (cam.zoom - 1) * 1.26;
-  const fgTx = -(cam.x + breathX) * 1.28;
-  const fgTy = -(cam.y + breathY) * 1.28;
+  const bgScale = 1.18 + (zoomLive - 1) * 0.72;
+  const bgTx = -(cam.x + driftX) * 0.65;
+  const bgTy = -(cam.y + driftY) * 0.65;
+
+  const fgScale = 1.0 + (zoomLive - 1) * 1.26;
+  const fgTx = -(cam.x + driftX) * 1.28;
+  const fgTy = -(cam.y + driftY) * 1.28;
 
   return (
     <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: '#13110F' }}>
@@ -63,10 +71,10 @@ export const IllustratedStage: React.FC<IllustratedStageProps> = ({
       </svg>
 
       <AbsoluteFill style={{ filter: useDirBlur ? `url(#ill-blur-${filterId})` : undefined }}>
-        {/* LAYER 1: Deep Illustrated Environmental Room Backdrop (0.65x Parallax + Subtle Optical DOF) */}
+        {/* LAYER 1: Deep Illustrated Environmental Room Backdrop (0.65x Parallax + Optical DOF) */}
         <AbsoluteFill
           style={{
-            transform: `scale(${bgScale}) rotate(${cam.rotZ * 0.7}deg) translate3d(${bgTx}px, ${bgTy}px, 0)`,
+            transform: `scale(${bgScale.toFixed(5)}) rotate(${(rotLive * 0.7).toFixed(3)}deg) translate3d(${bgTx.toFixed(2)}px, ${bgTy.toFixed(2)}px, 0)`,
             filter: bgBlurPx > 0 ? `blur(${bgBlurPx}px)` : undefined,
           }}
         >
@@ -79,10 +87,10 @@ export const IllustratedStage: React.FC<IllustratedStageProps> = ({
           )}
         </AbsoluteFill>
 
-        {/* LAYER 2: Midground Interactive Stage (Characters, Props, Typography @ 1.0x Plane) */}
+        {/* LAYER 2: Midground Interactive Stage (1.0x Plane) */}
         <AbsoluteFill
           style={{
-            transform: `scale(${cam.zoom}) rotate(${cam.rotZ}deg) translate3d(${-(cam.x + breathX)}px, ${-(cam.y + breathY)}px, 0)`,
+            transform: `scale(${zoomLive.toFixed(5)}) rotate(${rotLive.toFixed(3)}deg) translate3d(${-(cam.x + driftX)}px, ${-(cam.y + driftY)}px, 0)`,
           }}
         >
           {children}
@@ -93,7 +101,7 @@ export const IllustratedStage: React.FC<IllustratedStageProps> = ({
           <AbsoluteFill
             style={{
               pointerEvents: 'none',
-              transform: `scale(${fgScale}) rotate(${cam.rotZ * 1.15}deg) translate3d(${fgTx}px, ${fgTy}px, 0)`,
+              transform: `scale(${fgScale.toFixed(5)}) rotate(${(rotLive * 1.15).toFixed(3)}deg) translate3d(${fgTx.toFixed(2)}px, ${fgTy.toFixed(2)}px, 0)`,
             }}
           >
             {foreground}
@@ -101,7 +109,7 @@ export const IllustratedStage: React.FC<IllustratedStageProps> = ({
         )}
       </AbsoluteFill>
 
-      {/* Subtle Diagonal Sunlight Rim + 50mm Optical Vignette */}
+      {/* 50mm Optical Vignette */}
       <div
         style={{
           position: 'absolute',

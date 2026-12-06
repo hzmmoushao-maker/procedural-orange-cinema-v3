@@ -87,7 +87,7 @@ export const SplitDuelStage: React.FC<SplitDuelStageProps> = ({
         {rightContent}
       </AbsoluteFill>
 
-      {/* Glowing Blaze Orange Skewed Energy Divider Beam */}
+      {/* Crisp Blaze Orange Skewed Editorial Razor Divider */}
       <svg
         viewBox="0 0 1920 1080"
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
@@ -98,10 +98,10 @@ export const SplitDuelStage: React.FC<SplitDuelStageProps> = ({
           x2={botX}
           y2={1100}
           stroke={BRAND.orange}
-          strokeWidth={22}
-          opacity={0.28}
+          strokeWidth={16}
+          opacity={0.18}
         />
-        <line x1={topX} y1={-20} x2={botX} y2={1100} stroke={BRAND.orange} strokeWidth={8} />
+        <line x1={topX} y1={-20} x2={botX} y2={1100} stroke={BRAND.orange} strokeWidth={5} />
       </svg>
 
       {centerBadge && (
@@ -113,12 +113,12 @@ export const SplitDuelStage: React.FC<SplitDuelStageProps> = ({
             transform: 'translate(-50%, -50%) skewX(-6deg)',
             backgroundColor: BRAND.orange,
             color: '#FFF8F0',
-            fontFamily: BRAND.fontDisplay,
+            fontFamily: BRAND.fontEditorial,
             fontSize: 34,
-            fontWeight: 900,
-            padding: '10px 24px',
-            borderRadius: 10,
-            border: '3px solid #14171F',
+            fontWeight: 700,
+            padding: '8px 22px',
+            borderRadius: 4,
+            border: '2px solid #0B0C10',
             boxShadow: '0 14px 36px rgba(0,0,0,0.45)',
             letterSpacing: '0.08em',
           }}
